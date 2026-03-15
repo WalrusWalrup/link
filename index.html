@@ -1,0 +1,15 @@
+<button onclick="openGame()">Open Game</button>
+<button onclick="spawnItem(123)">Spawn Item 123</button>
+
+<script>
+let gameWindow;
+
+function openGame(){
+  gameWindow = window.open("https://example.com/");
+}
+
+function spawnItem(id){
+  if(!gameWindow) return alert("Game not opened");
+  gameWindow.postMessage({cmd:"spawn", id:id}, "*");
+}
+</script>
